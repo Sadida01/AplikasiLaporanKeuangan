@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F172A"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="24dp"
+        android:paddingBottom="32dp">
+
+        <!-- Header -->
+        <LinearLayout
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp">
+
+            <ImageButton
+                android:id="@+id/btnBack"
+                android:background="@drawable/bg_btn_back"
+                android:src="@drawable/ic_arrow_back"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:contentDescription="Kembali"/>
+
+            <LinearLayout android:orientation="vertical"
+                android:layout_marginStart="12dp"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                <TextView android:text="Input Transaksi"
+                    android:textSize="20sp" android:textStyle="bold" android:textColor="#F1F5F9"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                <TextView android:text="Catat pemasukan atau pengeluaran"
+                    android:textSize="12sp" android:textColor="#64748B"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Form Card -->
+        <androidx.cardview.widget.CardView
+            xmlns:app="http://schemas.android.com/apk/res-auto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="12dp"
+            app:cardBackgroundColor="#1E293B">
+
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="24dp">
+
+                <!-- Deskripsi -->
+                <TextView android:text="Deskripsi" android:textSize="12sp" android:textStyle="bold"
+                    android:textColor="#60A5FA" android:layout_marginBottom="8dp"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginBottom="20dp" android:background="@drawable/bg_input_field">
+                    <EditText android:id="@+id/edtDeskripsi"
+                        android:hint="Contoh: Gaji / Makan siang / Token listrik"
+                        android:textColor="#F1F5F9" android:textSize="14sp" android:background="@null"
+                        android:paddingHorizontal="18dp" android:paddingVertical="14dp"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                </FrameLayout>
+
+                <!-- Jumlah -->
+                <TextView android:text="Jumlah (Rp)" android:textSize="12sp" android:textStyle="bold"
+                    android:textColor="#60A5FA" android:layout_marginBottom="8dp"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginBottom="20dp" android:background="@drawable/bg_input_field">
+                    <LinearLayout android:orientation="horizontal" android:gravity="center_vertical"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:paddingHorizontal="18dp" android:paddingVertical="14dp">
+                        <TextView android:text="Rp" android:textColor="#60A5FA" android:textStyle="bold"
+                            android:textSize="14sp" android:layout_marginEnd="8dp"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <EditText android:id="@+id/edtJumlah" android:hint="0"
+                            android:textColor="#F1F5F9" android:textSize="14sp"
+                            android:inputType="number" android:background="@null"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1"/>
+                    </LinearLayout>
+                </FrameLayout>
+
+                <!-- Tanggal -->
+                <TextView android:text="Tanggal" android:textSize="12sp" android:textStyle="bold"
+                    android:textColor="#60A5FA" android:layout_marginBottom="8dp"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginBottom="20dp" android:background="@drawable/bg_input_field"
+                    android:foreground="?attr/selectableItemBackground" android:clickable="true">
+                    <EditText android:id="@+id/edtTanggal"
+                        android:hint="dd-MM-yyyy" android:textColor="#F1F5F9" android:textSize="14sp"
+                        android:background="@null" android:focusable="false"
+                        android:paddingHorizontal="18dp" android:paddingVertical="14dp"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                </FrameLayout>
+
+                <!-- Jenis -->
+                <TextView android:text="Jenis Transaksi" android:textSize="12sp" android:textStyle="bold"
+                    android:textColor="#60A5FA" android:layout_marginBottom="8dp"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginBottom="20dp" android:background="@drawable/bg_input_field">
+                    <Spinner android:id="@+id/spJenis"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:paddingHorizontal="18dp" android:paddingVertical="14dp"
+                        android:background="@null"/>
+                </FrameLayout>
+
+                <!-- Kategori -->
+                <TextView android:text="Kategori" android:textSize="12sp" android:textStyle="bold"
+                    android:textColor="#60A5FA" android:layout_marginBottom="8dp"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginBottom="32dp" android:background="@drawable/bg_input_field">
+                    <Spinner android:id="@+id/spKategori"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:paddingHorizontal="18dp" android:paddingVertical="14dp"
+                        android:background="@null"/>
+                </FrameLayout>
+
+                <!-- Tombol Simpan -->
+                <androidx.cardview.widget.CardView
+                    xmlns:app="http://schemas.android.com/apk/res-auto"
+                    android:id="@+id/btnSimpan"
+                    android:layout_width="match_parent" android:layout_height="56dp"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:clickable="true" android:focusable="true"
+                    app:cardCornerRadius="16dp" app:cardBackgroundColor="#3B82F6" app:cardElevation="6dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:orientation="horizontal" android:gravity="center">
+                        <TextView android:text="💾  Simpan Transaksi"
+                            android:textSize="15sp" android:textStyle="bold" android:textColor="#FFFFFF"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+    </LinearLayout>
+</ScrollView>
